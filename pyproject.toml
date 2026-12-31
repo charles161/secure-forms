@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-forms"
+version = "0.1.0"
+description = "Single-use, bot-proof, zero-LLM-exposure secret and OTP handoff for AI agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Secure Forms contributors" }
+]
+keywords = [
+    "security",
+    "secrets",
+    "otp",
+    "ai-agents",
+    "turnstile",
+    "single-use",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+secure-form = "secure_forms.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["secure_forms*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
